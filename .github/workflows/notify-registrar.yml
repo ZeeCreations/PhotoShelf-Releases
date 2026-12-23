@@ -1,0 +1,15 @@
+# Tells the central Registrar (ZeeCreations/shared-workflows) that a PhotoShelf release is public, so it is registered
+# right away. Holds no secrets of its own.
+name: Notify the Registrar
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  notify:
+    uses: ZeeCreations/shared-workflows/.github/workflows/notify-registrar.yml@main
+    with:
+      app: photoshelf
+      tag: ${{ github.event.release.tag_name }}
+    secrets: inherit
